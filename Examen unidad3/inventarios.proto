@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package inventario;
+
+// Definición del servicio que expondrá el Microservicio de Inventario
+service InventarioService {
+  rpc ObtenerProducto (ProductoRequest) returns (ProductoResponse);
+}
+
+// Lo que el Gateway le envía al Microservicio (el :id de la URL)
+message ProductoRequest {
+  string id = 1;
+}
+
+// Lo que el Microservicio le regresa al Gateway
+message ProductoResponse {
+  string id = 1;
+  string nombre = 2;
+  int32 stock = 3;
+  string descripcion = 4;
+}
